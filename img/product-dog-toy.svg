@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 해피해피 펫샵 자체 제작 벡터. 좌표·색상·도형을 자유롭게 수정할 수 있습니다. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="480" viewBox="0 0 600 480" role="img" aria-labelledby="title desc">
+  <title id="title">강아지 장난감 그림</title>
+  <desc id="desc">초록색과 크림색이 꼬인 튼튼한 밧줄 장난감</desc>
+  <defs>
+    <!-- 색상을 바꾸려면 아래 그라데이션의 stop-color를 수정하세요. -->
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#168F59"/><stop offset="1" stop-color="#073D30"/></linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#FFFDF5"/><stop offset="1" stop-color="#F4E7CF"/></linearGradient>
+    <linearGradient id="apricot" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F7C6A4"/><stop offset="1" stop-color="#DE956C"/></linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E4F3D3"/><stop offset="1" stop-color="#A2D4AA"/></linearGradient>
+    <linearGradient id="fabric" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#C9EB91"/><stop offset="1" stop-color="#8FC473"/></linearGradient>
+  </defs>
+  <g stroke="#073D30" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<!-- 투명 여백과 장식: 배경을 없애려면 이 부분을 삭제하세요. -->
+    <ellipse cx="300" cy="395" rx="193" ry="23" fill="#073D30" opacity=".08" stroke="none"/>
+    <path d="M0 -15 Q2 -2 15 0 Q2 2 0 15 Q-2 2 -15 0 Q-2 -2 0 -15Z" transform="translate(104 141) scale(0.9)" fill="#C9EB91" stroke="none"/><path d="M0 -15 Q2 -2 15 0 Q2 2 0 15 Q-2 2 -15 0 Q-2 -2 0 -15Z" transform="translate(492 267) scale(0.8)" fill="#EDC9A4" stroke="none"/>
+    <circle cx="475" cy="129" r="9" fill="#D7EBCD" stroke="none"/>
+    <circle cx="118" cy="306" r="6" fill="#F3B78E" stroke="none"/>
+
+    <!-- 로프 손잡이 -->
+    <path d="M237 190C196 106 104 139 129 220C144 265 184 284 220 265" fill="none" stroke="#073D30" stroke-width="47"/>
+    <path d="M237 190C196 106 104 139 129 220C144 265 184 284 220 265" fill="none" stroke="#C9EB91" stroke-width="34"/>
+    <path d="M237 190C196 106 104 139 129 220C144 265 184 284 220 265" fill="none" stroke="#168F59" stroke-width="34" stroke-dasharray="17 21" stroke-linecap="butt"/>
+    <!-- 두꺼운 매듭 -->
+    <path d="M228 218L379 314" fill="none" stroke="#073D30" stroke-width="78"/>
+    <path d="M228 218L379 314" fill="none" stroke="#F6E6CD" stroke-width="65"/>
+    <path d="M233 220L384 316" fill="none" stroke="#168F59" stroke-width="65" stroke-dasharray="17 23" stroke-linecap="butt"/>
+    <path d="M210 236L359 331" fill="none" stroke="#C9EB91" stroke-width="8" opacity=".7"/>
+    <!-- 끝의 술 -->
+    <path d="M391 323L448 351M395 308L457 328M382 338L419 383M403 319L468 361" stroke="#073D30" stroke-width="22"/>
+    <path d="M391 323L448 351M395 308L457 328M382 338L419 383M403 319L468 361" stroke="#F3B78E" stroke-width="13"/>
+    <ellipse cx="385" cy="318" rx="25" ry="41" transform="rotate(-55 385 318)" fill="#168F59"/>
+
+  </g>
+</svg>

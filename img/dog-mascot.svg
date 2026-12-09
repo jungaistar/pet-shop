@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 해피해피 펫샵 자체 제작 벡터. 좌표·색상·도형을 자유롭게 수정할 수 있습니다. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img" aria-labelledby="title desc">
+  <title id="title">강아지 마스코트</title>
+  <desc id="desc">살구색 귀와 초록 스카프가 귀여운 강아지 일러스트</desc>
+  <defs>
+    <!-- 색상을 바꾸려면 아래 그라데이션의 stop-color를 수정하세요. -->
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#168F59"/><stop offset="1" stop-color="#073D30"/></linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#FFFDF5"/><stop offset="1" stop-color="#F4E7CF"/></linearGradient>
+    <linearGradient id="apricot" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F7C6A4"/><stop offset="1" stop-color="#DE956C"/></linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E4F3D3"/><stop offset="1" stop-color="#A2D4AA"/></linearGradient>
+    <linearGradient id="fabric" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#C9EB91"/><stop offset="1" stop-color="#8FC473"/></linearGradient>
+  </defs>
+  <g stroke="#073D30" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="300" cy="532" rx="159" ry="19" fill="#073D30" opacity=".08" stroke="none"/><path d="M0 -15 Q2 -2 15 0 Q2 2 0 15 Q-2 2 -15 0 Q-2 -2 0 -15Z" transform="translate(92 336) scale(1.1)" fill="#C9EB91" stroke="none"/><path d="M0 -15 Q2 -2 15 0 Q2 2 0 15 Q-2 2 -15 0 Q-2 -2 0 -15Z" transform="translate(496 101) scale(1.15)" fill="#C9EB91" stroke="none"/>
+    <!-- 꼬리와 몸통 -->
+    <path d="M403 440C475 433 497 377 464 348C447 333 439 354 448 367C462 393 431 402 405 404" fill="url(#apricot)"/>
+    <ellipse cx="300" cy="407" rx="129" ry="119" fill="url(#cream)"/>
+    <path d="M212 380C183 420 187 467 219 475" fill="none"/>
+    <path d="M388 380C417 420 413 467 381 475" fill="none"/>
+    <ellipse cx="233" cy="499" rx="55" ry="30" fill="url(#cream)"/>
+    <ellipse cx="367" cy="499" rx="55" ry="30" fill="url(#cream)"/>
+    <path d="M214 495V508M235 495V510M346 495V509M367 495V509" stroke-width="5"/>
+    <!-- 귀, 얼굴, 귀여운 표정 -->
+    <path d="M194 132C139 108 93 139 99 215C101 259 128 298 160 287C180 280 187 242 184 205Z" fill="url(#apricot)"/>
+    <path d="M406 132C461 108 507 139 501 215C499 259 472 298 440 287C420 280 413 242 416 205Z" fill="url(#apricot)"/>
+    <path d="M159 214C159 129 213 91 300 91C387 91 441 129 441 214C441 315 381 358 300 358C219 358 159 315 159 214Z" fill="url(#cream)"/>
+    <path d="M264 106Q285 91 303 107Q321 86 341 102" fill="none" stroke="#D3BC96" stroke-width="5"/>
+    <ellipse cx="300" cy="282" rx="70" ry="49" fill="#FFFDF7" stroke="none"/>
+    <ellipse cx="246" cy="229" rx="12" ry="15" fill="#073D30" stroke="none"/>
+    <ellipse cx="354" cy="229" rx="12" ry="15" fill="#073D30" stroke="none"/>
+    <circle cx="250" cy="225" r="3" fill="#FFFFFF" stroke="none"/>
+    <circle cx="358" cy="225" r="3" fill="#FFFFFF" stroke="none"/>
+    <ellipse cx="213" cy="272" rx="22" ry="13" fill="#F1B7A4" stroke="none" opacity=".75"/>
+    <ellipse cx="387" cy="272" rx="22" ry="13" fill="#F1B7A4" stroke="none" opacity=".75"/>
+    <path d="M285 267Q300 258 315 267Q316 278 300 286Q284 278 285 267Z" fill="#073D30" stroke-width="4"/>
+    <path d="M300 285V297M300 297Q284 313 268 299M300 297Q316 313 332 299" fill="none" stroke-width="5"/>
+    <path d="M289 309Q300 316 311 309V320Q300 337 289 320Z" fill="#E8999A" stroke-width="4"/>
+    <!-- 그린 스카프 -->
+    <path d="M225 346Q300 380 375 346L364 382Q300 402 236 382Z" fill="url(#green)"/>
+    <path d="M280 386L329 386L310 434Q303 443 297 433Z" fill="#168F59"/>
+    <path d="M299 401L311 405" stroke="#C9EB91" stroke-width="5"/>
+
+  </g>
+</svg>

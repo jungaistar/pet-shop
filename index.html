@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <!-- 처음 연결할 때는 바로 아래 두 줄의 따옴표 안만 바꾸세요. -->
+  <script>
+    const SUPABASE_URL = "여기에 Supabase 프로젝트 URL";
+    const SUPABASE_KEY = "여기에 Publishable 또는 anon 공개 키";
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#073d30">
+  <meta name="description" content="강아지와 고양이의 하루에 작은 행복을 더하는 해피해피 펫샵. 결제 없이 체험하는 연습용 쇼핑몰입니다.">
+  <title>해피해피 펫샵 · 반려생활의 작은 행복</title>
+  <link rel="icon" href="./img/logo-mark.svg" type="image/svg+xml">
+  <!-- 설치 없이 사용하는 공식 supabase-js v2 CDN입니다. -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    /* [수정 1] 색상은 이곳에서 한 번에 바꿀 수 있습니다. */
+    :root{--dark:#073d30;--green:#168f59;--lime:#c9eb91;--cream:#faf9f1;--ink:#173e32;--muted:#60756b;--line:#dce7de;--white:#fff;--radius:24px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:"Pretendard","나눔고딕","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6;word-break:keep-all}
+    button,input{font:inherit}button,a,input{-webkit-tap-highlight-color:transparent}
+    button,a{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.48}
+    a{color:inherit;text-decoration:none}img{max-width:100%;display:block}button{color:inherit}
+    :focus-visible{outline:3px solid #db8a29;outline-offset:4px}[hidden]{display:none!important}
+    h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.25}ul{list-style:none;margin:0;padding:0}
+    .wrap{width:min(1180px,calc(100% - 48px));margin:auto}.small{font-size:13px;color:var(--muted)}
+    .skip{position:fixed;left:16px;top:-70px;z-index:100;background:white;padding:12px}.skip:focus{top:12px}
+    .practice-bar{padding:8px 16px;text-align:center;background:var(--dark);color:#e4f4df;font-size:12px;letter-spacing:.02em}
+    .header{position:sticky;top:0;z-index:20;background:rgba(250,249,241,.97);border-bottom:1px solid var(--line)}
+    .header-inner{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:750;letter-spacing:-.06em;white-space:nowrap}
+    .brand-icon{width:48px;height:48px;display:grid;place-items:center;position:relative;background:#eaf2df;border-radius:16px;font-size:28px}
+    .brand-icon img{position:absolute;inset:0;width:100%;height:100%}.nav{display:flex;align-items:center;gap:26px;font-size:14px}
+    .cart-link{display:flex;align-items:center;gap:9px;padding:10px 16px;border:1px solid var(--line);border-radius:99px;background:white}
+    .count{min-width:25px;height:25px;display:grid;place-items:center;background:var(--dark);color:white;border-radius:50%;font-size:12px}
+    .hero{margin:28px auto 32px;position:relative;overflow:hidden;border-radius:32px;background:radial-gradient(ellipse at 85% 20%,#43ae72 0,transparent 47%),linear-gradient(120deg,#073d30 10%,#126e47 66%,#19995f);color:white;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;min-height:440px}
+    .hero-copy{padding:52px 0 52px 52px;position:relative;z-index:2}.eyebrow{font-size:13px;letter-spacing:.06em;color:#e5f2d9;display:flex;gap:8px;align-items:center;margin-bottom:20px}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--lime)}h1{font-size:clamp(36px,4.6vw,60px);letter-spacing:-.065em;font-weight:750;line-height:1.14}h1 em{font-style:normal;color:var(--lime)}
+    .hero-copy p{margin:22px 0 26px;color:#e7f2e9;font-size:15px;line-height:1.9}.pill{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:48px;padding:12px 22px;border:0;border-radius:99px;background:var(--lime);color:var(--dark);font-weight:700;font-size:14px}
+    .hero-art{position:relative;align-self:stretch;display:grid;place-items:center;padding:24px 22px 0 0;min-width:0}.hero-art:before{content:"";position:absolute;width:82%;aspect-ratio:1;border:1px solid #ffffff24;border-radius:50%;background:#ffffff0b}
+    .hero-art img{position:relative;width:100%;max-height:420px;object-fit:contain;z-index:1;filter:drop-shadow(0 20px 20px #052a2425)}.hero-fallback{font-size:100px;z-index:1}
+    .hero-label{position:absolute;right:24px;top:30px;z-index:3;border:1px solid #ffffff55;border-radius:99px;background:#ffffff12;padding:6px 13px;font-size:12px;transform:rotate(8deg)}
+    .benefits{display:flex;justify-content:center;gap:36px;padding:0 0 30px;font-size:13px;color:var(--muted)}.benefits span{display:flex;align-items:center;gap:8px}.benefits i{font-style:normal;color:var(--green)}
+    .notice{margin:0 0 24px;padding:14px 18px;border:1px solid #cadabf;background:#eef6e5;border-radius:14px;font-size:13px;line-height:1.7}.notice.error{background:#fff2eb;border-color:#ebc2ac;color:#7b382b}
+    .shop-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start;margin-bottom:56px}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:4px 0 22px}.section-head h2{font-size:28px;letter-spacing:-.055em}.section-head p{margin-top:8px;font-size:14px;color:var(--muted)}
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.filter{border:1px solid var(--line);background:white;border-radius:99px;min-height:44px;padding:8px 17px;font-size:13px}.filter[aria-pressed="true"]{background:var(--dark);border-color:var(--dark);color:white}
+    .products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.product{background:white;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:transform .2s,box-shadow .2s}
+    .product:hover{transform:translateY(-3px);box-shadow:0 12px 28px #073d300a}.product-art{position:relative;aspect-ratio:1.3;display:grid;place-items:center;background:linear-gradient(140deg,#e8efda,#f4f5e9);overflow:hidden}
+    .product:nth-child(3n+2) .product-art{background:linear-gradient(130deg,#f8edda,#f6f5e9)}.product:nth-child(3n) .product-art{background:linear-gradient(130deg,#e0efe6,#eff6f3)}
+    .product-art>span{max-width:80%;font-size:20px;line-height:1.5;text-align:center;color:var(--dark);font-weight:700}.product-art img{position:absolute;width:100%;height:100%;object-fit:contain;padding:9px}
+    .product-body{padding:19px;display:flex;flex-direction:column;flex:1}.tag{align-self:start;background:#eff5e9;color:#40694b;border-radius:6px;padding:2px 7px;font-size:11px;margin-bottom:9px}.product h3{font-size:17px;letter-spacing:-.035em;overflow-wrap:anywhere}
+    .description{font-size:12px;color:var(--muted);margin:9px 0 17px;line-height:1.8;flex:1}.product-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.price{font-size:18px;font-weight:750;letter-spacing:-.04em}.add{background:var(--dark);color:white;border:0;border-radius:12px;min-height:44px;padding:10px 14px;font-size:13px}
+    .cart-panel{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:sticky;top:104px}.cart-title{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:20px}.cart-title h2{font-size:22px;letter-spacing:-.04em}.cart-title span{font-size:13px;color:var(--muted)}
+    .cart-empty{text-align:center;padding:25px 12px;background:#f6f8f1;border-radius:16px;color:var(--muted);font-size:13px}.cart-empty .paw{font-size:28px;display:block;margin-bottom:9px}
+    .cart-item{padding:15px 0;border-bottom:1px solid #edf0e8}.cart-item:first-child{padding-top:0}.cart-item-name{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}.remove{border:0;background:transparent;color:var(--muted);text-decoration:underline;min-height:44px;padding:8px;font-size:12px;flex-shrink:0}
+    .cart-item-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:5px}.quantity{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;align-items:center}.quantity button{border:0;background:#f7f9f4;width:42px;height:44px;font-size:19px}.quantity output{min-width:32px;text-align:center;font-size:14px}.line-total{font-size:14px;white-space:nowrap}
+    .total-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:23px 0 9px;font-size:14px}.total-row output{font-size:24px;color:var(--dark);font-weight:750;white-space:nowrap}.no-charge{font-size:12px;color:var(--muted);text-align:right;margin-bottom:22px}
+    .order-form{border-top:1px dashed var(--line);padding-top:22px}.order-form h3{font-size:17px;margin-bottom:5px}.order-form p{font-size:12px;color:var(--muted);margin-bottom:18px}fieldset{border:0;padding:0;margin:0;min-width:0}
+    label{display:block;font-size:13px;margin:13px 0 7px}input{width:100%;min-height:48px;padding:12px;border:1px solid #d4dfd5;border-radius:12px;background:#fcfdf9;color:var(--ink);font-size:16px}input::placeholder{color:#839388;font-size:13px}
+    .submit{display:block;width:100%;min-height:52px;border:0;border-radius:13px;margin-top:19px;background:linear-gradient(110deg,var(--dark),var(--green));color:white;font-size:15px;font-weight:700}.form-status{font-size:13px;line-height:1.7;margin-top:12px;color:#7b382b;overflow-wrap:anywhere}.form-note{margin-top:12px;text-align:center;font-size:11px;color:var(--muted)}
+    .success{padding:22px 18px;border:1px solid #bbd9b8;border-radius:17px;background:#eff8e9;margin-top:16px}.success h3{font-size:20px;margin-bottom:10px}.success p{font-size:13px;line-height:1.8}.success button{border:1px solid #8fb38c;border-radius:10px;background:white;min-height:44px;padding:8px 14px;margin-top:14px;font-size:13px}
+    .story{padding:27px 36px;background:#e9f0df;border-radius:var(--radius);display:flex;align-items:center;justify-content:space-between;gap:22px;margin-bottom:42px}.story h2{font-size:22px;letter-spacing:-.04em;margin-bottom:8px}.story p{font-size:13px;color:var(--muted)}.story img{width:95px;height:95px;object-fit:contain}
+    footer{border-top:1px solid var(--line);padding:24px 0 32px;color:var(--muted);font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .toast{position:fixed;left:50%;bottom:25px;transform:translateX(-50%);z-index:60;background:var(--dark);color:white;border-radius:14px;padding:12px 20px;box-shadow:0 8px 30px #073d3025;font-size:13px;max-width:calc(100% - 32px);text-align:center}.mobile-cart{display:none}
+    @media(min-width:1180px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}.product-body{padding:15px}.product h3{font-size:15px}.price{font-size:17px}.add{padding:9px 11px}}
+    @media(max-width:960px){.shop-layout{grid-template-columns:1fr;gap:32px}.cart-panel{position:static}.hero-copy{padding:38px 0 38px 32px}.hero{min-height:380px}.hero-art{padding-right:10px}.benefits{gap:24px}.products{grid-template-columns:repeat(3,minmax(0,1fr))}.cart-list{max-height:none}}
+    @media(max-width:640px){.wrap{width:calc(100% - 32px)}.header-inner{min-height:70px}.brand{font-size:18px;gap:7px}.brand-icon{width:39px;height:39px}.nav{gap:0}.nav>.browse-link{display:none}.cart-link{font-size:12px;padding:7px 10px;gap:6px}.count{min-width:23px;height:23px}.hero{grid-template-columns:1fr;margin-top:16px;border-radius:24px;min-height:0}.hero-copy{padding:31px 28px 6px}.eyebrow{margin-bottom:16px;font-size:11px}h1{font-size:41px}.hero-copy p{font-size:13px;margin:18px 0}.pill{min-height:46px;font-size:13px}.hero-art{padding:0 25px 14px;min-height:235px}.hero-art img{max-height:275px;width:88%}.hero-art:before{width:65%}.hero-label{right:23px;top:26px;font-size:10px}.benefits{gap:17px;padding-bottom:24px;font-size:11px}.benefits span:last-child{display:none}.section-head h2{font-size:25px}.section-head p{font-size:13px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product{border-radius:19px}.product-body{padding:13px}.product h3{font-size:15px}.description{font-size:11px;margin-bottom:12px}.product-art{aspect-ratio:1.12}.product-art>span{font-size:16px}.price{font-size:17px}.add{padding:9px 12px}.product-bottom{gap:9px}.filter{padding:8px 13px;font-size:12px}.cart-panel{padding:22px}.story{padding:23px;gap:10px}.story h2{font-size:18px}.story img{width:70px;height:70px}.story p{font-size:12px}.mobile-cart:not([hidden]){display:flex;position:fixed;bottom:12px;left:16px;right:16px;z-index:30;justify-content:space-between;align-items:center;background:var(--dark);color:white;border-radius:15px;padding:13px 19px;font-size:14px;box-shadow:0 8px 24px #073d3030}.toast{bottom:83px}body{padding-bottom:78px}.practice-bar{font-size:10px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.product{transition:none}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#productsSection">상품 목록으로 바로 가기</a>
+  <div class="practice-bar">결제·배송 없이 체험하는 연습용 펫샵입니다.</div>
+  <header class="header">
+    <div class="wrap header-inner">
+      <!-- [수정 2] 가게 이름과 로고를 바꾸는 곳입니다. -->
+      <a class="brand" href="#" aria-label="해피해피 펫샵 처음으로">
+        <span class="brand-icon" aria-hidden="true">♥<img src="./img/logo-mark.svg" alt="" onerror="this.remove()"></span>
+        해피해피 펫샵
+      </a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a class="browse-link" href="#productsSection">상품 둘러보기</a>
+        <a class="cart-link" href="#cartSection">장바구니 <span class="count" id="cartCount">0</span></a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <!-- [수정 3] 첫 화면 문구와 그림입니다. hero-pets.png를 교체할 수 있습니다. -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot"></span>반려생활에 작은 행복을</div>
+        <h1 id="heroTitle">꼬리도, 마음도<br><em>해피해피.</em></h1>
+        <p>함께 놀고, 먹고, 포근하게 쉬는 시간.<br>우리 아이의 하루를 채울 작은 선물을 만나보세요.</p>
+        <a class="pill" href="#productsSection">행복 담으러 가기 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-art">
+        <span class="hero-label">강아지도 고양이도 함께</span>
+        <img id="heroImage" src="./img/hero-pets.png" alt="초록 스카프를 두른 강아지와 고양이가 나란히 쉬고 있는 그림" fetchpriority="high" width="900" height="760">
+        <span id="heroFallback" class="hero-fallback" hidden aria-hidden="true">🐶 🐱</span>
+      </div>
+    </section>
+    <div class="benefits" aria-label="이용 안내">
+      <span><i aria-hidden="true">✦</i>강아지·고양이 생활용품</span>
+      <span><i aria-hidden="true">✦</i>간편한 연습 주문</span>
+      <span><i aria-hidden="true">✦</i>실제 결제 없음</span>
+    </div>
+    <div id="connectionNotice" class="notice" role="status">상품을 준비하고 있어요.</div>
+    <div class="shop-layout">
+      <section id="productsSection" aria-labelledby="productsTitle">
+        <div class="section-head"><div><h2 id="productsTitle">오늘의 작은 행복</h2><p>좋아하는 것들로 채우는 반려생활</p></div><span id="productCount" class="small"></span></div>
+        <div class="filters" role="group" aria-label="상품 종류">
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">모든 상품</button>
+          <button class="filter" type="button" data-filter="dog" aria-pressed="false">강아지</button>
+          <button class="filter" type="button" data-filter="cat" aria-pressed="false">고양이</button>
+          <button class="filter" type="button" data-filter="pet" aria-pressed="false">함께 써요</button>
+        </div>
+        <div id="products" class="products" aria-busy="true"></div>
+        <p id="productsEmpty" class="notice" hidden>아직 이 종류의 상품이 없어요.</p>
+      </section>
+      <aside id="cartSection" class="cart-panel" aria-labelledby="cartTitle">
+        <div class="cart-title"><h2 id="cartTitle" tabindex="-1">나의 장바구니</h2><span id="cartKinds">0종</span></div>
+        <div id="cartEmpty" class="cart-empty"><span class="paw" aria-hidden="true">🐾</span>아직 장바구니가 비어 있어요.<br>마음에 드는 상품을 담아보세요.</div>
+        <ul id="cartList" class="cart-list" aria-label="장바구니 상품"></ul>
+        <div class="total-row"><span>상품 합계</span><output id="cartTotal" aria-live="polite">0원</output></div>
+        <p class="no-charge">연습용 주문으로 실제 청구되는 금액은 없어요.</p>
+        <form id="orderForm" class="order-form" autocomplete="off">
+          <h3>주문 정보</h3><p>연습용 이름과 가상의 연락처를 입력해 주세요.</p>
+          <fieldset id="orderFields">
+            <label for="customerName">주문자 이름</label>
+            <input id="customerName" name="customer_name" required maxlength="50" placeholder="예: 연습손님" autocomplete="off">
+            <label for="customerPhone">연락처</label>
+            <input id="customerPhone" name="phone" type="tel" inputmode="tel" required maxlength="24" pattern="[0-9+\(\)\s\-]{8,24}" placeholder="예: 010-0000-0000" autocomplete="off" aria-describedby="privacyNote">
+            <button id="submitOrder" class="submit" type="submit" disabled>연습 주문 보내기</button>
+          </fieldset>
+          <div id="formStatus" class="form-status" role="status"></div>
+          <div id="privacyNote" class="form-note">장바구니만 이 브라우저에 저장됩니다.<br>이름·연락처는 주문을 보낼 때만 가게에 전달됩니다.</div>
+        </form>
+        <section id="success" class="success" hidden tabindex="-1" aria-labelledby="successTitle">
+          <h3 id="successTitle">주문이 잘 도착했어요!</h3>
+          <p id="successText"></p><p>연습용 주문이므로 결제와 배송은 진행되지 않아요.</p>
+          <button id="continueShopping" type="button">다시 둘러보기</button>
+        </section>
+      </aside>
+    </div>
+    <section class="story" aria-labelledby="storyTitle"><div><h2 id="storyTitle">함께하는 하루가, 더 행복하도록.</h2><p>작은 꼬리의 반가움부터 나른한 골골송까지.<br>해피해피 펫샵이 반려생활의 작은 즐거움을 응원해요.</p></div><img src="./img/pets-together.svg" alt="다정하게 함께 있는 강아지와 고양이" loading="lazy" onerror="this.remove()"></section>
+  </main>
+  <footer><div class="wrap footer-inner"><span>해피해피 펫샵</span><span>웹 개발 학습용 · 실제 판매·결제·배송 없음</span></div></footer>
+  <a id="mobileCart" class="mobile-cart" href="#cartSection" hidden><span id="mobileCartLabel">장바구니 보기</span><span id="mobileCartTotal">0원</span></a>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript><p class="wrap notice">이 쇼핑몰을 이용하려면 브라우저에서 자바스크립트를 허용해 주세요.</p></noscript>
+  <script>
+    "use strict";
+    // [수정 4] 상품은 연결 후 Supabase의 products 표에서 관리합니다.
+    // 아래 데이터는 연결 전 디자인을 확인하는 미리보기 전용입니다.
+    const PREVIEW_PRODUCTS = [
+      ["dog-bowl","초록 세라믹 식기",18000,"밥 먹는 시간도 기분 좋게. 초록빛으로 포인트를 준 반려동물 식기입니다."],
+      ["dog-toy","말랑 삑삑이 장난감",8500,"강아지와 함께 놀 때 꺼내는 귀여운 장난감입니다. 보호자와 함께 사용해 주세요."],
+      ["dog-harness","산책 하네스",27000,"매일의 산책에 초록색을 더해 보세요. 연습용 예시 상품으로 사이즈 선택은 없습니다."],
+      ["cat-scratcher","동글 스크래처",24000,"고양이의 공간에 놓아 주는 둥근 모양 스크래처입니다."],
+      ["cat-teaser","깃털 낚싯대",6500,"살랑살랑 움직이며 고양이와 함께 놀이 시간을 보내는 낚싯대입니다."],
+      ["pet-blanket","포근 체크 담요",22000,"강아지와 고양이의 쉬는 자리에 어울리는 부드러운 느낌의 체크 담요입니다."]
+    ].map(([id,name,price,description])=>({id,name,price,description,image_url:`./img/product-${id}.svg`,is_active:true}));
+    const $ = id => document.getElementById(id);
+    const money = value => new Intl.NumberFormat("ko-KR").format(value) + "원";
+    const escapeHTML = value => String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const category = id => id.startsWith("dog-") ? "dog" : id.startsWith("cat-") ? "cat" : "pet";
+    const categoryName = id => ({dog:"강아지",cat:"고양이",pet:"함께 써요"}[category(id)]);
+    const CART_KEY = "happy-pet-cart-v1:" + SUPABASE_URL;
+    let db = null, products = [], cart = readCart(), filter = "all", ready = false, busy = false, toastTimer;
+
+    // 장바구니에는 상품 id와 수량만 저장합니다. 이름·연락처는 저장하지 않습니다.
+    function readCart(){
+      try{
+        const stored = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+        const clean = new Map();
+        if(Array.isArray(stored)) stored.slice(0,50).forEach(item=>{
+          if(item && typeof item.id === "string" && Number.isInteger(item.quantity) && item.quantity > 0)
+            clean.set(item.id,{id:item.id,quantity:Math.min(99,item.quantity)});
+        });
+        return [...clean.values()];
+      }catch{return [];}
+    }
+    function saveCart(){try{localStorage.setItem(CART_KEY,JSON.stringify(cart));}catch{notify("이 브라우저에서는 새로고침하면 장바구니가 사라질 수 있어요.");}}
+    function notify(message){clearTimeout(toastTimer);$("toast").textContent=message;$("toast").hidden=false;toastTimer=setTimeout(()=>$("toast").hidden=true,2800);}
+    function notice(message,error=false){$("connectionNotice").textContent=message;$("connectionNotice").hidden=!message;$("connectionNotice").classList.toggle("error",error);}
+    function itemsInCart(){return cart.map(item=>({...item,product:products.find(p=>p.id===item.id)})).filter(item=>item.product);}
+    function cartTotal(){return itemsInCart().reduce((sum,item)=>sum+item.product.price*item.quantity,0);}
+    function syncCart(){cart=cart.filter(item=>products.some(p=>p.id===item.id));saveCart();}
+    function safeImageURL(value){
+      if(typeof value!=="string" || !value.trim()) return "";
+      try{const url=new URL(value,location.href);return ["https:","http:"].includes(url.protocol) || (location.protocol==="file:" && /^\.\/img\/[\w.-]+$/.test(value)) ? url.href : "";}catch{return "";}
+    }
+    function renderProducts(){
+      const shown=products.filter(p=>filter==="all" || category(p.id)===filter);
+      $("products").replaceChildren();$("products").setAttribute("aria-busy","false");
+      $("productCount").textContent=shown.length+"개 상품";$("productsEmpty").hidden=shown.length>0;
+      shown.forEach(p=>{
+        const card=document.createElement("article");card.className="product";
+        card.innerHTML=`<div class="product-art"><span>${escapeHTML(p.name)}</span></div><div class="product-body"><span class="tag">${categoryName(p.id)}</span><h3>${escapeHTML(p.name)}</h3><p class="description">${escapeHTML(p.description)}</p><div class="product-bottom"><span class="price">${money(p.price)}</span><button class="add" type="button" data-add="${escapeHTML(p.id)}" aria-label="${escapeHTML(p.name)} 장바구니에 담기" ${busy?"disabled":""}>담기 ＋</button></div></div>`;
+        const url=safeImageURL(p.image_url);
+        if(url){
+          const img=new Image();img.alt=p.name;img.loading="lazy";img.decoding="async";
+          // 주소가 비었거나 이미지가 깨져도 상품명은 계속 보입니다.
+          img.onload=()=>card.querySelector(".product-art span").hidden=true;
+          img.onerror=()=>img.remove();img.src=url;card.querySelector(".product-art").append(img);
+        }
+        $("products").append(card);
+      });
+    }
+    function renderCart(){
+      const items=itemsInCart(),count=items.reduce((sum,item)=>sum+item.quantity,0),total=cartTotal();
+      $("cartCount").textContent=count;$("cartKinds").textContent=items.length+"종";$("cartEmpty").hidden=items.length>0;
+      $("cartList").innerHTML=items.map(({id,quantity,product:p})=>`<li class="cart-item"><div class="cart-item-name"><span>${escapeHTML(p.name)}</span><button class="remove" type="button" data-remove="${escapeHTML(id)}" aria-label="${escapeHTML(p.name)} 삭제" ${busy?"disabled":""}>삭제</button></div><div class="cart-item-bottom"><div class="quantity"><button type="button" data-id="${escapeHTML(id)}" data-step="-1" aria-label="${escapeHTML(p.name)} 수량 줄이기" ${busy||quantity<=1?"disabled":""}>−</button><output aria-label="수량">${quantity}</output><button type="button" data-id="${escapeHTML(id)}" data-step="1" aria-label="${escapeHTML(p.name)} 수량 늘리기" ${busy||quantity>=99?"disabled":""}>+</button></div><span class="line-total">${money(p.price*quantity)}</span></div></li>`).join("");
+      $("cartTotal").textContent=money(total);$("mobileCartTotal").textContent=money(total);$("mobileCartLabel").textContent=`장바구니 ${count}개 보기`;$("mobileCart").hidden=count===0;
+      $("submitOrder").disabled=!ready || busy || !items.length || total>1000000000;
+      $("submitOrder").textContent=busy?"주문을 보내고 있어요…":"연습 주문 보내기";
+    }
+    function changedCart(){saveCart();renderCart();$("success").hidden=true;$("orderForm").hidden=false;$("formStatus").textContent=cartTotal()>1000000000?"주문 합계는 10억 원 이하로 조정해 주세요.":"";}
+    function setBusy(value){busy=value;$("orderFields").disabled=value;document.querySelectorAll("[data-add]").forEach(button=>button.disabled=value);renderCart();}
+    function isPublicKey(key){
+      if(key.startsWith("sb_publishable_") && key.length>20) return true;
+      // 기존 anon JWT도 지원하되 service_role 등 다른 역할의 키는 거부합니다.
+      try{const part=key.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");return JSON.parse(atob(part.padEnd(Math.ceil(part.length/4)*4,"="))).role==="anon";}catch{return false;}
+    }
+    async function fetchProducts(){
+      const {data,error}=await db.from("products").select("id,name,price,description,image_url,is_active").eq("is_active",true).order("id").abortSignal(AbortSignal.timeout(15000));
+      if(error) throw error;
+      return (data||[]).filter(p=>typeof p.id==="string" && typeof p.name==="string" && Number.isInteger(p.price) && p.price>=0 && p.price<=100000000);
+    }
+    async function init(){
+      if(SUPABASE_URL.includes("여기에") || SUPABASE_KEY.includes("여기에")){
+        products=PREVIEW_PRODUCTS;syncCart();renderProducts();renderCart();
+        notice("지금은 미리보기예요. 상품과 장바구니를 먼저 살펴보세요. 주문 저장은 파일 맨 위의 프로젝트 주소와 공개 키를 입력하면 켜집니다.");return;
+      }
+      try{
+        const url=new URL(SUPABASE_URL);
+        if(url.protocol!=="https:" || !isPublicKey(SUPABASE_KEY)) throw new Error("config");
+        if(!window.supabase) throw new Error("cdn");
+        db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+        products=await fetchProducts();ready=true;syncCart();notice("");
+      }catch(error){
+        const message=error.message==="config"?"연결 설정을 확인해 주세요. 주소는 https://로 시작해야 하며 키는 공개 키만 사용할 수 있어요.":error.message==="cdn"?"연결 도구를 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.":"상품을 불러오지 못했어요. 프로젝트 주소·공개 키와 SQL 실행 여부를 확인한 뒤 새로고침해 주세요.";
+        notice(message,true);
+      }
+      renderProducts();renderCart();
+    }
+    document.querySelector(".filters").addEventListener("click",event=>{
+      const button=event.target.closest("[data-filter]");if(!button)return;
+      filter=button.dataset.filter;document.querySelectorAll("[data-filter]").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));renderProducts();
+    });
+    $("products").addEventListener("click",event=>{
+      const button=event.target.closest("[data-add]");if(!button || busy)return;
+      const id=button.dataset.add,item=cart.find(x=>x.id===id);
+      if(item && item.quantity>=99){notify("상품별로 최대 99개까지 담을 수 있어요.");return;}
+      if(!item && cart.length>=50){notify("한 번에 최대 50종까지 담을 수 있어요.");return;}
+      if(item)item.quantity++;else cart.push({id,quantity:1});changedCart();notify("장바구니에 담았어요.");
+    });
+    $("cartList").addEventListener("click",event=>{
+      const button=event.target.closest("button");if(!button || busy)return;
+      const id=button.dataset.remove || button.dataset.id,step=button.dataset.step;
+      const previousIndex=cart.findIndex(item=>item.id===id);
+      if(button.dataset.remove)cart=cart.filter(item=>item.id!==button.dataset.remove);
+      else{const item=cart.find(x=>x.id===button.dataset.id);if(item)item.quantity=Math.max(1,Math.min(99,item.quantity+Number(button.dataset.step)));}
+      changedCart();
+      // 다시 그린 뒤에도 키보드로 같은 상품의 수량을 계속 조절할 수 있습니다.
+      const nextId=button.dataset.remove?cart[Math.min(previousIndex,cart.length-1)]?.id:id;
+      const buttons=[...$("cartList").querySelectorAll("button")];
+      const target=buttons.find(b=>!b.disabled && b.dataset.id===nextId && b.dataset.step===step)
+        || buttons.find(b=>b.dataset.remove===nextId) || $("cartTitle");
+      target.focus({preventScroll:true});
+    });
+    $("orderForm").addEventListener("submit",async event=>{
+      event.preventDefault();if(busy || !ready || !itemsInCart().length)return;
+      const name=$("customerName").value.trim(),phone=$("customerPhone").value.replace(/\D/g,"");
+      if(!name || name.length>50 || !/^[0-9]{8,15}$/.test(phone)){$("formStatus").textContent="이름과 연락처를 확인해 주세요. 연락처는 숫자 8~15자리로 입력해 주세요.";return;}
+      setBusy(true);$("formStatus").textContent="";
+      try{
+        // 주문 직전에 상품 가격·판매 여부를 다시 확인합니다. orders를 읽는 것이 아닙니다.
+        const before=JSON.stringify(itemsInCart().map(i=>[i.id,i.quantity,i.product.price]));
+        products=await fetchProducts();syncCart();renderProducts();renderCart();
+        const after=JSON.stringify(itemsInCart().map(i=>[i.id,i.quantity,i.product.price]));
+        if(before!==after){$("formStatus").textContent="상품 가격 또는 판매 상태가 바뀌었어요. 장바구니를 확인한 후 다시 주문해 주세요.";return;}
+        const total=cartTotal();if(total>1000000000)throw new Error("amount");
+        const items=itemsInCart().map(({id,quantity,product:p})=>({id,name:p.name,price:p.price,quantity}));
+        // [핵심] INSERT만 합니다. 뒤에 .select()를 붙이면 안 됩니다.
+        // 주문 조회 권한이 없으므로 응답의 error만 확인합니다.
+        const {error}=await db.from("orders").insert({customer_name:name,phone,items,total}).abortSignal(AbortSignal.timeout(15000));
+        if(error)throw error;
+        $("successText").textContent=`${name}님의 ${items.length}종 상품, 합계 ${money(total)} 주문을 저장했어요.`;
+        cart=[];saveCart();$("orderForm").reset();$("orderForm").hidden=true;$("success").hidden=false;$("success").focus();
+      }catch(error){
+        $("formStatus").textContent=error.message==="amount"?"주문 합계는 10억 원 이하로 조정해 주세요.":error.code==="42501"?"주문을 저장할 권한이 없어요. 가게의 주문 저장 설정을 확인해 주세요.":"주문 저장 여부를 확인하지 못했어요. 장바구니는 유지됩니다. 다시 보내기 전에 가게 관리자에게 저장 여부를 확인해 주세요.";
+      }finally{setBusy(false);}
+    });
+    $("continueShopping").addEventListener("click",()=>{$("success").hidden=true;$("orderForm").hidden=false;$("productsTitle").scrollIntoView({block:"start"});});
+    $("heroImage").addEventListener("error",function(){if(!this.dataset.fallback){this.dataset.fallback="true";this.src="./img/pets-together.svg";}else{this.hidden=true;$("heroFallback").hidden=false;}});
+    document.addEventListener("DOMContentLoaded",init);
+  </script>
+</body>
+</html>

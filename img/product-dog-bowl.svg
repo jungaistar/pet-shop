@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 해피해피 펫샵 자체 제작 벡터. 좌표·색상·도형을 자유롭게 수정할 수 있습니다. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="480" viewBox="0 0 600 480" role="img" aria-labelledby="title desc">
+  <title id="title">강아지 식기 그림</title>
+  <desc id="desc">로열그린 색상의 둥근 밥그릇과 작은 사료 알갱이</desc>
+  <defs>
+    <!-- 색상을 바꾸려면 아래 그라데이션의 stop-color를 수정하세요. -->
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#168F59"/><stop offset="1" stop-color="#073D30"/></linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#FFFDF5"/><stop offset="1" stop-color="#F4E7CF"/></linearGradient>
+    <linearGradient id="apricot" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F7C6A4"/><stop offset="1" stop-color="#DE956C"/></linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E4F3D3"/><stop offset="1" stop-color="#A2D4AA"/></linearGradient>
+    <linearGradient id="fabric" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#C9EB91"/><stop offset="1" stop-color="#8FC473"/></linearGradient>
+  </defs>
+  <g stroke="#073D30" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<!-- 투명 여백과 장식: 배경을 없애려면 이 부분을 삭제하세요. -->
+    <ellipse cx="300" cy="395" rx="193" ry="23" fill="#073D30" opacity=".08" stroke="none"/>
+    <path d="M0 -15 Q2 -2 15 0 Q2 2 0 15 Q-2 2 -15 0 Q-2 -2 0 -15Z" transform="translate(104 141) scale(0.9)" fill="#C9EB91" stroke="none"/><path d="M0 -15 Q2 -2 15 0 Q2 2 0 15 Q-2 2 -15 0 Q-2 -2 0 -15Z" transform="translate(492 267) scale(0.8)" fill="#EDC9A4" stroke="none"/>
+    <circle cx="475" cy="129" r="9" fill="#D7EBCD" stroke="none"/>
+    <circle cx="118" cy="306" r="6" fill="#F3B78E" stroke="none"/>
+
+    <!-- 사료와 접시 -->
+    <ellipse cx="300" cy="352" rx="181" ry="29" fill="#DDEBCD" stroke="none"/>
+    <path d="M164 233L140 340Q137 364 164 370Q300 402 436 370Q463 364 460 340L436 233Z" fill="url(#green)"/>
+    <ellipse cx="300" cy="231" rx="138" ry="57" fill="#C9EB91"/>
+    <ellipse cx="300" cy="230" rx="111" ry="38" fill="#FAF9F1" stroke-width="5"/>
+    <ellipse cx="300" cy="242" rx="90" ry="22" fill="#B38B64" stroke="none"/>
+    <g fill="#D6AF7D" stroke="#98734E" stroke-width="3">
+      <ellipse cx="248" cy="236" rx="14" ry="9"/><ellipse cx="280" cy="224" rx="14" ry="9"/>
+      <ellipse cx="311" cy="240" rx="14" ry="9"/><ellipse cx="341" cy="225" rx="14" ry="9"/>
+      <ellipse cx="365" cy="240" rx="14" ry="9"/><ellipse cx="275" cy="247" rx="14" ry="9"/>
+    </g>
+    <path d="M185 278L174 327" fill="none" stroke="#77C793" stroke-width="10"/>
+    <g transform="translate(300 325) scale(0.68)" fill="#C9EB91" stroke="none"><path d="M-18 7C-29 24-15 36 0 30C15 36 29 24 18 7C7-9-7-9-18 7Z"/><ellipse cx="-26" cy="-8" rx="8" ry="11" transform="rotate(-25 -26 -8)"/><ellipse cx="-10" cy="-23" rx="8" ry="11"/><ellipse cx="10" cy="-23" rx="8" ry="11"/><ellipse cx="26" cy="-8" rx="8" ry="11" transform="rotate(25 26 -8)"/></g>
+    <path d="M154 360Q300 396 446 360" fill="none" stroke="#032A22" stroke-width="9"/>
+
+  </g>
+</svg>

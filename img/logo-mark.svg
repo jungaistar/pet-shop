@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 해피해피 펫샵 자체 제작 벡터. 좌표·색상·도형을 자유롭게 수정할 수 있습니다. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">해피해피 펫샵 로고</title>
+  <desc id="desc">짙은 초록 원 안에서 강아지와 고양이가 함께 웃는 로고 심볼</desc>
+  <defs>
+    <!-- 색상을 바꾸려면 아래 그라데이션의 stop-color를 수정하세요. -->
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#168F59"/><stop offset="1" stop-color="#073D30"/></linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#FFFDF5"/><stop offset="1" stop-color="#F4E7CF"/></linearGradient>
+    <linearGradient id="apricot" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F7C6A4"/><stop offset="1" stop-color="#DE956C"/></linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E4F3D3"/><stop offset="1" stop-color="#A2D4AA"/></linearGradient>
+    <linearGradient id="fabric" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#C9EB91"/><stop offset="1" stop-color="#8FC473"/></linearGradient>
+  </defs>
+  <g stroke="#073D30" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- 둥근 로고 바탕 -->
+    <circle cx="64" cy="64" r="60" fill="url(#green)" stroke="none"/>
+    <circle cx="64" cy="64" r="53" fill="none" stroke="#C9EB91" stroke-width="1.5" opacity=".35"/>
+    <!-- 강아지 얼굴 -->
+    <g stroke-width="2.8">
+      <path d="M27 47Q12 41 17 65Q20 77 29 70Z" fill="#F3B78E"/>
+      <path d="M59 47Q74 41 69 65Q66 77 57 70Z" fill="#F3B78E"/>
+      <path d="M24 58Q24 38 44 38Q64 38 64 58V68Q64 86 44 86Q24 86 24 68Z" fill="#FFF9EA"/>
+      <circle cx="35" cy="60" r="2.2" fill="#073D30" stroke="none"/>
+      <circle cx="53" cy="60" r="2.2" fill="#073D30" stroke="none"/>
+      <path d="M41 68Q44 66 47 68L44 72Z" fill="#073D30" stroke-width="1.5"/>
+      <path d="M44 72Q39 79 35 74M44 72Q49 79 53 74" fill="none" stroke-width="1.7"/>
+    </g>
+    <!-- 고양이 얼굴 -->
+    <g stroke-width="2.8">
+      <path d="M66 54L66 37Q66 33 70 35L80 43Q88 40 96 44L107 36Q111 34 111 38L110 57Q118 83 91 88Q64 87 63 68Q62 61 66 54Z" fill="#C9EB91"/>
+      <path d="M71 48L71 41L78 46M101 47L106 41L106 49" fill="#F3B78E" stroke="none"/>
+      <circle cx="80" cy="61" r="2.2" fill="#073D30" stroke="none"/>
+      <circle cx="98" cy="61" r="2.2" fill="#073D30" stroke="none"/>
+      <path d="M86 68L92 68L89 72Z" fill="#D99581" stroke-width="1.5"/>
+      <path d="M89 72Q84 79 80 74M89 72Q94 79 98 74" fill="none" stroke-width="1.7"/>
+    </g>
+    <!-- 하트 모양 잎 -->
+    <path d="M64 98Q48 87 53 82Q59 77 64 84Q69 77 75 82Q80 87 64 98Z" fill="#F3B78E" stroke="none"/>
+
+  </g>
+</svg>

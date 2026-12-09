@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 해피해피 펫샵 자체 제작 벡터. 좌표·색상·도형을 자유롭게 수정할 수 있습니다. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="480" viewBox="0 0 600 480" role="img" aria-labelledby="title desc">
+  <title id="title">강아지 하네스 그림</title>
+  <desc id="desc">그린 색상의 편안한 산책 하네스와 금속 고리</desc>
+  <defs>
+    <!-- 색상을 바꾸려면 아래 그라데이션의 stop-color를 수정하세요. -->
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#168F59"/><stop offset="1" stop-color="#073D30"/></linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#FFFDF5"/><stop offset="1" stop-color="#F4E7CF"/></linearGradient>
+    <linearGradient id="apricot" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F7C6A4"/><stop offset="1" stop-color="#DE956C"/></linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E4F3D3"/><stop offset="1" stop-color="#A2D4AA"/></linearGradient>
+    <linearGradient id="fabric" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#C9EB91"/><stop offset="1" stop-color="#8FC473"/></linearGradient>
+  </defs>
+  <g stroke="#073D30" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<!-- 투명 여백과 장식: 배경을 없애려면 이 부분을 삭제하세요. -->
+    <ellipse cx="300" cy="395" rx="193" ry="23" fill="#073D30" opacity=".08" stroke="none"/>
+    <path d="M0 -15 Q2 -2 15 0 Q2 2 0 15 Q-2 2 -15 0 Q-2 -2 0 -15Z" transform="translate(104 141) scale(0.9)" fill="#C9EB91" stroke="none"/><path d="M0 -15 Q2 -2 15 0 Q2 2 0 15 Q-2 2 -15 0 Q-2 -2 0 -15Z" transform="translate(492 267) scale(0.8)" fill="#EDC9A4" stroke="none"/>
+    <circle cx="475" cy="129" r="9" fill="#D7EBCD" stroke="none"/>
+    <circle cx="118" cy="306" r="6" fill="#F3B78E" stroke="none"/>
+
+    <!-- 목과 배 둘레 스트랩 -->
+    <ellipse cx="300" cy="159" rx="106" ry="64" fill="none" stroke="#073D30" stroke-width="36"/>
+    <ellipse cx="300" cy="159" rx="106" ry="64" fill="none" stroke="#93CA84" stroke-width="23"/>
+    <ellipse cx="300" cy="296" rx="141" ry="84" fill="none" stroke="#073D30" stroke-width="36"/>
+    <ellipse cx="300" cy="296" rx="141" ry="84" fill="none" stroke="#168F59" stroke-width="23"/>
+    <!-- 편안한 가슴 패드 -->
+    <path d="M221 177Q300 207 379 177L360 259Q354 278 370 316L335 370Q300 389 265 370L230 316Q246 278 240 259Z" fill="url(#green)"/>
+    <path d="M245 207Q300 228 355 207L340 262Q333 284 346 314L319 350Q300 362 281 350L254 314Q267 284 260 262Z" fill="none" stroke="#C9EB91" stroke-width="3" stroke-dasharray="5 8"/>
+    <!-- 탈착 버클 -->
+    <rect x="276" y="235" width="48" height="54" rx="10" fill="#F3E8D1"/>
+    <path d="M293 247V277M307 247V277" stroke-width="5"/>
+    <path d="M283 158V143Q300 126 317 143V158Z" fill="#FAF9F1"/>
+    <path d="M293 149Q300 143 307 149" fill="none" stroke-width="4"/>
+
+  </g>
+</svg>
